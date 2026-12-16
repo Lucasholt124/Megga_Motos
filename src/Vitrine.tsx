@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { ArrowUpRight, ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Search, X } from 'lucide-react'
-import { filtrar, opcoes, preco } from './catalogo'
+import { fichaTecnica, filtrar, opcoes, preco } from './catalogo'
 import { ilustrativa, pendente, vitrine, type Moto } from './data/loja'
 import { Capa } from './UI'
 
@@ -82,6 +82,7 @@ export function Detalhe({ moto, fechar, selecionar }: { moto: Moto; fechar: () =
   const dialog = useRef<HTMLDialogElement>(null)
   const [atual, setAtual] = useState(0)
   const fotos = moto.fotos
+  const ficha = fichaTecnica(moto)
   const mover = (n: number) => { if (fotos.length) setAtual(a => (a + n + fotos.length) % fotos.length) }
   useEffect(() => {
     const el = dialog.current!
@@ -109,11 +110,13 @@ export function Detalhe({ moto, fechar, selecionar }: { moto: Moto; fechar: () =
           <button key={f} onClick={() => setAtual(i)} aria-pressed={i === atual} aria-label={'Ver foto ' + (i+1)}><img src={f} alt="" /></button>)}</div>}
         <h2 id="modelo">{moto.nome}</h2>
         <strong>{preco(moto)}</strong>
-        <dl>
-          <div><dt>Ano</dt><dd>{moto.ano ?? pendente}</dd></div>
-          <div><dt>Quilometragem</dt><dd>{moto.km == null ? pendente : moto.km.toLocaleString('pt-BR') + ' km'}</dd></div>
-          <div><dt>Condição</dt><dd>{moto.condicao ?? pendente}</dd></div>
-        </dl>
+        {ficha.length > 0 && (
+          <dl>
+            {ficha.map(([campo, valor]) => (
+              <div key={campo}><dt>{campo}</dt><dd>{valor}</dd></div>
+            ))}
+          </dl>
+        )}
         {ilustrativa && <p className="aviso">Fotos ilustrativas. Versão, cor e disponibilidade a confirmar.</p>}
         <button className="btn" onClick={() => selecionar(moto)}>Tenho interesse <ArrowRight size={20}/></button>
       </div>

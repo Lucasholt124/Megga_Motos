@@ -1,4 +1,4 @@
-import { loja, pagamentos, pendente, type Moto, type Pagamento } from './data/loja.ts'
+import { loja, pagamentos, type Moto, type Pagamento } from './data/loja.ts'
 
 function normalizar(valor: string) {
   return valor.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
@@ -18,8 +18,16 @@ export function filtrar(motos: Moto[], busca: string, categoria = '', condicao =
 }
 
 export function preco(moto: Moto) {
-  return moto.preco == null ? 'Preço ' + pendente
+  return moto.preco == null ? 'Consulte o valor'
     : moto.preco.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+}
+
+export function fichaTecnica({ ano, km, condicao }: Moto) {
+  const campos: [string, string][] = []
+  if (ano != null) campos.push(['Ano', String(ano)])
+  if (km != null) campos.push(['Quilometragem', km.toLocaleString('pt-BR') + ' km'])
+  if (condicao?.trim()) campos.push(['Condição', condicao])
+  return campos
 }
 
 export function identificacao(moto: Moto) {

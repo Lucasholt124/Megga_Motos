@@ -77,13 +77,13 @@ function referencia(
 
 const referencias = [
   referencia('titan', 'CG Titan', 'Urbanas',
-    ['/motos/titan.avif', '/motos/titan-lateral.webp', '/motos/titan-painel.webp'],
+    ['/motos/titan.webp', '/motos/titan-lateral.webp', '/motos/titan-painel.webp'],
     '/motos/titan-capa.webp'),
   referencia('sahara', 'Sahara', 'Aventura',
-    ['/motos/sahara.webp', '/motos/sahara-lateral.webp', '/motos/sahara-painel.avif'],
+    ['/motos/sahara.webp', '/motos/sahara-lateral.webp', '/motos/sahara-painel.webp'],
     '/motos/sahara-capa.webp'),
   referencia('pop', 'Pop', 'Urbanas',
-    ['/motos/pop.webp', '/motos/pop-lateral.webp', '/motos/pop-farol.avif'],
+    ['/motos/pop.webp', '/motos/pop-lateral.webp', '/motos/pop-farol.webp'],
     '/motos/pop-capa.webp'),
   referencia('bros', 'Bros', 'Aventura',
     ['/motos/bros.webp', '/motos/bros-outra.webp', '/motos/bros-detalhe.webp']),

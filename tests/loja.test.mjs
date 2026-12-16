@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { loja, pagamentos, vitrine, ilustrativa } from '../src/data/loja.ts'
-import { opcoes, filtrar, linkWhatsApp } from '../src/catalogo.ts'
+import { fichaTecnica, opcoes, filtrar, linkWhatsApp, preco } from '../src/catalogo.ts'
 
 test('arquivos públicos e separação entre referências e estoque', () => {
   assert.equal(ilustrativa, loja.motos.length === 0)
@@ -23,6 +23,20 @@ test('capas da prévia têm transparência própria, sem filtro SVG', { skip: !i
     assert.ok(webp[20] & 0x10, moto.nome)
   }
   assert.doesNotMatch(readFileSync('src/style.css', 'utf8'), /url\(#branco\)/)
+})
+
+test('preço para consulta ou em reais quando informado', () => {
+  assert.equal(preco({ preco: null }), 'Consulte o valor')
+  assert.equal(preco({ preco: 1234.5 }).replace(/\s/g, ' '), 'R$ 1.234,50')
+})
+
+test('a ficha omite campos vazios e mantém zero quilômetro', () => {
+  const vazia = { ano: null, km: null, condicao: null }
+  assert.deepEqual(fichaTecnica(vazia), [])
+  assert.deepEqual(fichaTecnica({ ...vazia, km: 0 }), [['Quilometragem', '0 km']])
+  assert.deepEqual(fichaTecnica({ ...vazia, ano: 2024, condicao: 'Seminova' }), [
+    ['Ano', '2024'], ['Condição', 'Seminova'],
+  ])
 })
 
 test('busca ignora acentos, ordem, caixa e espaços', () => {
