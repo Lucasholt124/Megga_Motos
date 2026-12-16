@@ -1,0 +1,156 @@
+@import './conteudo.css';
+
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+}
+
+:root {
+  font-family: 'Inter Variable', Arial, sans-serif;
+  background: #0a0a0b;
+  color: #fafafa;
+  --amarelo: #ffd000;
+  --cinza: #b9b9be;
+  --borda: #323234;
+  --titulo: 'Anton', Impact, sans-serif;
+  --altura: 68px;
+  color-scheme: dark;
+  font-synthesis: none;
+  scroll-padding-top: var(--altura);
+}
+
+* { box-sizing: border-box }
+body, h1, h2, h3, p, ul, dl, dd, fieldset { margin: 0 }
+a { text-decoration: none; color: inherit }
+ul { list-style: none; padding: 0 }
+button, input, select { font: inherit; color: inherit; background: none; border: 0; padding: 0; min-width: 0 }
+button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; cursor: pointer }
+button, a, input, select { transition: color .18s, background-color .2s, border-color .2s, transform .2s }
+:focus-visible { outline: 3px solid white; outline-offset: 3px }
+::selection { background: var(--amarelo); color: black }
+img, svg { display: block; max-width: 100% }
+svg { flex-shrink: 0 }
+.filtros-svg { position: absolute }
+.wrap { width: min(89%, 1220px); margin-inline: auto }
+.btn, .icone, .local { display: inline-flex; align-items: center; justify-content: center; gap: 10px }
+.btn { border-radius: 9px; background: var(--amarelo); color: #0b0b0b; min-height: 50px; padding: 0 20px; font-size: 15px; font-weight: 750; letter-spacing: -.025em; border: 1px solid transparent }
+.btn.linha { color: white; border-color: #626265; background: #101011a1 }
+.icone { width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid #555558 }
+.icone svg { width: 20px }
+header { position: sticky; top: 0; z-index: 5; background: #080809; border-bottom: 1px solid #ffffff21 }
+.cabecalho, footer .wrap { display: flex; align-items: center; justify-content: space-between; height: calc(var(--altura) - 1px) }
+.marca { display: flex; align-items: center; gap: 4px; width: max-content; max-width: 44%; min-height: 44px }
+.marca img { border-radius: 50%; width: calc(var(--altura) - 12px); height: auto }
+.contato { margin-left: auto; min-height: 44px; padding: 0 12px; font-size: 13px; gap: 6px }
+.contato svg { width: 18px }
+.menu { border: 0; margin: 0 -8px 0 4px }
+.menu svg { width: 24px }
+nav { display: none; position: absolute; inset: 100% 0 auto; padding: 12px 5.5% 22px; background: #09090a; box-shadow: 0 18px 20px #0007 }
+nav.aberto { display: grid }
+nav a { display: flex; align-items: center; min-height: 48px; position: relative; font-size: 15px; color: #d4d4d6; font-weight: 550 }
+nav a[aria-current] { color: var(--amarelo) }
+
+.hero { overflow: clip; background: #09090a; isolation: isolate }
+.abertura { position: relative; display: grid; perspective: 1300px }
+.chamada { position: relative; z-index: 1; padding-top: 36px; width: fit-content }
+.local { color: var(--amarelo); font-size: 11px; font-weight: 750; text-transform: uppercase; letter-spacing: .16em; gap: 7px; margin-bottom: 18px }
+h1, h2 { font-family: var(--titulo); text-transform: uppercase; font-weight: 400; transform: skew(-8deg); transform-origin: bottom left }
+h1 { line-height: 1.07; font-size: clamp(38px, 13.2vw, 78px); letter-spacing: -.015em; margin-left: -2px }
+em { color: var(--amarelo); font-style: normal }
+.sub { font-size: clamp(13px, 3.75vw, 17px); line-height: 1.55; color: #d1d1d3; margin: 17px 0 22px; letter-spacing: -.015em }
+.acoes { display: flex; gap: 9px }
+.acoes .btn { font-size: clamp(13px, 3.5vw, 16px); gap: 7px; padding: 0 clamp(11px, 4.1vw, 26px) }
+.acoes .btn:first-child { gap: 13px }
+.palco { position: relative; aspect-ratio: 1.11; width: 100%; margin-top: 16px; perspective: 900px }
+.palco::before, .palco::after, .tinta, .chao, .chao::before { content: ''; position: absolute; pointer-events: none }
+.palco::before { inset: -16% -26% 0; background: radial-gradient(ellipse at 51% 60%, #a69570 0, #514934 25%, #212120 49%, transparent 69%) }
+.tinta { inset: -8% -23% 0 -32%; background: url('/pista.webp') center / 100% 100% no-repeat; mask-image: linear-gradient(transparent, black 20%, black 63%, transparent 90%) }
+.palco::after { inset: -10% -24% 0; background: url('/grao.webp'); opacity: .075; mask-image: radial-gradient(#000 38%, transparent 73%) }
+.chao { inset: 59% -38% 0; background: radial-gradient(ellipse at 51% 40%, #645c49, #2d2c29 28%, #101011 56%, transparent 74%); mask-image: linear-gradient(transparent, black 33%, black 80%,transparent) }
+.chao::before { inset: 0; background: url('/grao.webp') center / 290px 74px; opacity: .18; mask-image: radial-gradient(black,transparent 70%) }
+.destaque { position: absolute; inset: 0 0 21%; width: 100%; display: grid; place-items: center; transform-style: preserve-3d; z-index: 1 }
+.destaque::before { content: ''; position: absolute; inset: 81% 7% -2%; background: radial-gradient(closest-side,#000 15%,#0009 55%,transparent); transform: rotate(10deg) }
+.studio { filter: url(#branco) }
+.destaque img { position: absolute; width: 100%; height: 100%; object-fit: contain; border-radius: 14px }
+.destaque .studio { max-width: none; width: 150%; height: 100%; pointer-events: none }
+[data-foto="sahara"] .studio { transform: scale(1.12) translateY(4%) }
+.destaque[data-foto="sahara"]::before, .destaque[data-foto="pop"]::before { transform: none; inset: 84% 4% 0 }
+.rotacao { display: flex; gap: 8px; position: absolute; inset: auto 0 9px; align-items: center; z-index: 1 }
+.modelo { margin-right: auto; font-weight: 700; text-align: left; min-height: 44px; font-size: clamp(12px,3.4vw,16px); line-height: 1.4 }
+.modelo svg { display: inline-block; vertical-align: middle; color: var(--amarelo) }
+.modelo small { color: #b7b7b9; display: block; font-size: 11px; font-weight: 450; margin-top: 2px }
+.contador { font-size: 13px; font-weight: 700; margin-right: 4px; color: var(--amarelo); white-space: nowrap }
+.contador span { color: #aaa; font-weight: 500 }
+.faixa { background: #141415; border-block: 1px solid #29292b }
+.servicos { display: grid; grid-template-columns: 1fr 1fr; row-gap: 23px; padding-block: 23px }
+.servicos li { display: flex; align-items: center; font-size: clamp(11.5px, 3.35vw, 15px); font-weight: 680; gap: 8px; letter-spacing: -.025em }
+.servicos li:nth-child(even) { padding-left: 3.2vw; border-left: 1px solid #38383a }
+.servicos small { display: block; font-size: .91em; color: var(--cinza); margin-top: 4px; font-weight: 450; letter-spacing: normal }
+.servicos svg { color: var(--amarelo); width: clamp(21px,6vw,32px); height: auto; stroke-width: 1.7 }
+
+@media(max-width:359px) {
+  .acoes .btn { padding-inline: 10px; gap: 6px }
+  .contador { display:none }
+  .palco { margin-top: 14px; aspect-ratio: 1.03 }
+  .destaque { bottom: 25% }
+}
+@media(min-width:540px) and (max-width:879px) {
+  .chamada { margin-inline: auto; padding-top: 50px }
+  .palco { width: min(100%, 535px); margin: 22px auto 0 }
+  .rotacao { bottom: 20px }
+  .servicos li { padding-left: 6vw; gap: 16px }
+}
+@media(min-width:880px) {
+  :root { --altura: 82px }
+  .marca { gap: 6px }
+  .menu { display: none }
+  nav, nav.aberto { display: flex; position: static; background: none; gap: clamp(23px,3vw,48px); padding: 0; box-shadow: none }
+  nav a { font-size: 14px }
+  nav a[aria-current]::after { content:''; position:absolute; height: 2px; background: var(--amarelo); inset: auto 0 1px }
+  .contato { margin-left: 0; min-height: 45px; font-size: 15px; padding: 0 21px; gap: 9px }
+  .contato svg { width: 21px }
+  .abertura { grid-template-columns: 46% 54%; min-height: clamp(485px, 43vw, 620px); align-items: center }
+  .chamada { padding: 40px 0 45px }
+  .local { font-size: 13px; margin-bottom: 24px }
+  h1 { font-size: min(6.05vw,83px); line-height: 1.09 }
+  .sub { font-size: clamp(16px, 1.4vw,19px); margin: 24px 0 31px }
+  .acoes { gap: 15px }
+  .acoes .btn { height: 55px; padding-inline: min(2vw,31px); gap: 10px }
+  .acoes .btn:first-child { gap: min(2.15vw,33px) }
+  .palco { align-self: stretch; margin: 0; aspect-ratio: auto }
+  .palco::before { inset: -35% -54% -16% -38%; background: radial-gradient(ellipse at 53% 57%,#b09c60, #62532f 18%,#2a271e 35%,#171717 48%,transparent 67%) }
+  .tinta { inset: 0 -21% -1% -35%; mask-image: linear-gradient(black 55%,transparent 89%) }
+  .palco::after { inset: 0 -48% 0 -47%; mask-image: linear-gradient(90deg,transparent,#000 43%,#000 73%,transparent) }
+  .chao { inset: 52% -80% -10% -60%; background: radial-gradient(ellipse at 47% 45%,#7d7357,#3c3932 21%,#191919 40%,transparent 66%) }
+  .destaque { inset: 5% auto 14% 0; width: 100% }
+  .destaque .studio { width: 146% }
+  .rotacao { bottom: 4.4%; left: 12%; gap: 12px }
+  .modelo small { font-size: 12px }
+  .contador { font-size: 15px; margin-right: 9px }
+  .servicos { grid-template-columns: repeat(4,1fr); padding-block: clamp(25px, 2.35vw,36px) }
+  .servicos li, .servicos li:nth-child(even) { padding: 0; justify-content: center; font-size: clamp(14px,1.2vw,17px); gap: min(1.3vw,19px) }
+  .servicos li + li { border-left: 1px solid #3b3b3d }
+  .servicos li:first-child { justify-content: start }
+  .servicos small { font-size: 14px; margin-top: 5px }
+  .servicos svg { width: min(2.75vw,39px) }
+}
+@media(hover:hover) {
+  nav a:hover, .modelo:hover { color: var(--amarelo) }
+  .btn:hover { background: #ffe05c; transform: translateY(-2px) }
+  .btn.linha:hover,.icone:hover { color: var(--amarelo); border-color: var(--amarelo); background: #161616 }
+  .destaque:hover { transform: translateZ(13px) rotateY(-2deg) }
+}
+@media(prefers-reduced-motion:no-preference) {
+  html { scroll-behavior: smooth }
+  .entrou { animation: surgir .55s ease-out }
+  .destaque { animation: entrar .45s ease-out }
+  @keyframes surgir { from { opacity: 0; translate: 0 18px } }
+  @keyframes entrar { from { opacity: .5; translate: 10px 0 } }
+}
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important }
+  .destaque:hover, .btn:hover, .card:hover { transform: none }
+}
