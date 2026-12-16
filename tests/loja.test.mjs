@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { loja, pagamentos, vitrine, ilustrativa } from '../src/data/loja.ts'
 import { opcoes, filtrar, linkWhatsApp } from '../src/catalogo.ts'
 
@@ -14,6 +14,15 @@ test('arquivos públicos e separação entre referências e estoque', () => {
       for (const campo of ['ano', 'preco', 'km', 'condicao']) assert.equal(moto[campo], null)
     }
   }
+})
+
+test('capas da prévia têm transparência própria, sem filtro SVG', { skip: !ilustrativa }, () => {
+  for (const moto of vitrine) {
+    const webp = readFileSync('public' + moto.capa)
+    assert.equal(webp.toString('ascii', 8, 16), 'WEBPVP8X', moto.nome)
+    assert.ok(webp[20] & 0x10, moto.nome)
+  }
+  assert.doesNotMatch(readFileSync('src/style.css', 'utf8'), /url\(#branco\)/)
 })
 
 test('busca ignora acentos, ordem, caixa e espaços', () => {

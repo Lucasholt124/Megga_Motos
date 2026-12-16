@@ -7,8 +7,8 @@ export type Moto = {
   condicao: 'Nova' | 'Seminova' | null
   categoria?: string
   fotos: string[]
-  // Efeito de composição para as capas de estúdio da prévia.
-  fundo?: 'branco' | 'transparente'
+  // Capa transparente opcional. A galeria usa as fotos originais.
+  capa?: string
 }
 
 export const pendente = 'a confirmar'
@@ -69,24 +69,28 @@ function referencia(
   id: string,
   modelo: string,
   categoria: Categoria,
-  fundo: NonNullable<Moto['fundo']>,
   fotos: string[],
+  capa = fotos[0],
 ): Moto {
-  return { id, nome: 'Honda ' + modelo, categoria, fundo, fotos, ano: null, km: null, preco: null, condicao: null }
+  return { id, nome: 'Honda ' + modelo, categoria, capa, fotos, ano: null, km: null, preco: null, condicao: null }
 }
 
 const referencias = [
-  referencia('titan', 'CG Titan', 'Urbanas', 'branco',
-    ['/motos/titan.avif', '/motos/titan-lateral.webp', '/motos/titan-painel.webp']),
-  referencia('sahara', 'Sahara', 'Aventura', 'branco',
-    ['/motos/sahara.webp', '/motos/sahara-lateral.webp', '/motos/sahara-painel.avif']),
-  referencia('pop', 'Pop', 'Urbanas', 'branco',
-    ['/motos/pop.webp', '/motos/pop-lateral.webp', '/motos/pop-farol.avif']),
-  referencia('bros', 'Bros', 'Aventura', 'transparente',
+  referencia('titan', 'CG Titan', 'Urbanas',
+    ['/motos/titan.avif', '/motos/titan-lateral.webp', '/motos/titan-painel.webp'],
+    '/motos/titan-capa.webp'),
+  referencia('sahara', 'Sahara', 'Aventura',
+    ['/motos/sahara.webp', '/motos/sahara-lateral.webp', '/motos/sahara-painel.avif'],
+    '/motos/sahara-capa.webp'),
+  referencia('pop', 'Pop', 'Urbanas',
+    ['/motos/pop.webp', '/motos/pop-lateral.webp', '/motos/pop-farol.avif'],
+    '/motos/pop-capa.webp'),
+  referencia('bros', 'Bros', 'Aventura',
     ['/motos/bros.webp', '/motos/bros-outra.webp', '/motos/bros-detalhe.webp']),
-  referencia('biz', 'Biz', 'Urbanas', 'branco',
-    ['/motos/biz.webp', '/motos/biz-outra.webp', '/motos/biz-detalhe.webp']),
-  referencia('twister', 'CB Twister 300', 'Urbanas', 'transparente',
+  referencia('biz', 'Biz', 'Urbanas',
+    ['/motos/biz.webp', '/motos/biz-outra.webp', '/motos/biz-detalhe.webp'],
+    '/motos/biz-capa.webp'),
+  referencia('twister', 'CB Twister 300', 'Urbanas',
     ['/motos/twister.webp', '/motos/twister-outra.webp', '/motos/twister-detalhe.webp']),
 ]
 

@@ -60,7 +60,28 @@ function Cabecalho() {
 function Abertura({ abrir }: { abrir: (m: Moto) => void }) {
   const [indice, setIndice] = useState(0)
   const moto = destaques[indice]
-  const mudar = (n: number) => setIndice(i => (i + n + destaques.length) % destaques.length)
+  const destino = useRef(0)
+
+  async function mudar(direcao: number) {
+    const proximo = (destino.current + direcao + destaques.length) % destaques.length
+    destino.current = proximo
+    const item = destaques[proximo]
+    const src = item.capa ?? item.fotos[0]
+
+    // Mantenha a moto atual durante o carregamento. Toques rápidos podem terminar fora de ordem.
+    if (src) {
+      const imagem = new Image()
+      imagem.src = src
+      try {
+        await imagem.decode()
+      } catch {
+        // A próxima seta continua a partir desta posição se uma capa falhar.
+        return
+      }
+    }
+    if (destino.current === proximo) setIndice(proximo)
+  }
+
   return <section className="hero" aria-label="Destaques">
     <div className="wrap abertura">
       <div className="chamada">
@@ -75,7 +96,7 @@ function Abertura({ abrir }: { abrir: (m: Moto) => void }) {
       <div className="palco">
         <div className="tinta" aria-hidden="true" />
         <div className="chao" aria-hidden="true" />
-        <button data-foto={moto.id} className="destaque" key={moto.id} onClick={() => abrir(moto)} aria-label={'Ver detalhes de ' + moto.nome}>
+        <button data-foto={moto.id} className="destaque" onClick={() => abrir(moto)} aria-label={'Ver detalhes de ' + moto.nome}>
           <Capa moto={moto} principal />
         </button>
         <div className="rotacao">
@@ -162,19 +183,6 @@ export default function App() {
     })
   }
   return <div id="inicio">
-    {/* A composição CSS deixa o fundo do estúdio aparecer nos brancos das capas de referência. */}
-    <svg className="filtros-svg" aria-hidden="true" width="0" height="0">
-      <filter id="branco" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
-        <feColorMatrix height="77%" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -2.4 -2.4 -2.4 7 0" result="foto"/>
-        <feColorMatrix in="SourceGraphic" y="77%" height="23%" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -.48 -.48 -.48 1.44 0" result="piso"/>
-        <feComponentTransfer in="piso" y="77%" height="23%" result="base">
-          <feFuncR type="table" tableValues="0 .12 .25 .37 .5 .35 .04 0 0"/>
-          <feFuncG type="table" tableValues="0 .12 .25 .37 .5 .35 .04 0 0"/>
-          <feFuncB type="table" tableValues="0 .12 .25 .37 .5 .35 .04 0 0"/>
-        </feComponentTransfer>
-        <feMerge><feMergeNode in="foto"/><feMergeNode in="base"/></feMerge>
-      </filter>
-    </svg>
     <Cabecalho />
     <main>
       <Abertura abrir={setDetalhe} />

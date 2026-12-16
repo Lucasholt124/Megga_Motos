@@ -9,8 +9,9 @@ export function WhatsApp() {
 }
 
 export function Capa({ moto, principal = false }: { moto: Moto; principal?: boolean }) {
-  return moto.fotos[0] ? <img className={moto.fundo === 'branco' ? 'studio' : moto.fundo ?? 'original'}
-    src={moto.fotos[0]} alt={moto.nome} loading={principal ? 'eager' : 'lazy'} fetchPriority={principal ? 'high' : 'auto'} />
+  const src = moto.capa ?? moto.fotos[0]
+  return src ? <img className={moto.capa ? 'studio' : 'original'}
+    src={src} alt={moto.nome} loading={principal ? 'eager' : 'lazy'} fetchPriority={principal ? 'high' : 'auto'} />
     : <span>Foto {pendente}</span>
 }
 
